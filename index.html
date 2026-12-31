@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سما 2026</title>
+<meta name="claude:search" content="An Arabic night-sky love page for the end of 2026. Tapping twelve stars reveals a sweet line each, the stars join into a heart, then film-style closing credits roll upward. A constellation love letter.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#35266b;--sky2:#6a3f7f;--ink:#fff6e8;--gold:#ffd27a;--dim:#b7a8e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#100a2b;--sky2:#35194f}}
+:root[data-theme="dark"]{--sky:#100a2b;--sky2:#35194f}
+*{box-sizing:border-box;margin:0}
+html{background:var(--sky)}
+body{min-height:100%;background:linear-gradient(var(--sky),var(--sky2)) var(--sky);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;text-align:center;padding:24px 16px;min-height:100vh}
+main{max-width:420px;margin:auto}
+h1{font:700 2.6rem/1.5 "Noto Sans Arabic",Tahoma,sans-serif}
+#count{color:var(--dim);font-size:1.05rem}
+#sky{position:relative;aspect-ratio:100/95;margin:18px 6px}
+svg{position:absolute;inset:0;width:100%;height:100%}
+polygon{fill:none;stroke:var(--gold);stroke-width:.6;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 3s}
+.done polygon{stroke-dashoffset:0}
+.s{position:absolute;width:46px;height:46px;transform:translate(-50%,-50%);border:0;background:none;color:var(--dim);font-size:1.7rem;cursor:pointer;border-radius:50%}
+.s.on{color:var(--gold);text-shadow:0 0 14px var(--gold);font-size:2.1rem}
+button:focus-visible{outline:2px solid var(--ink)}
+#line{font:700 1.6rem/1.9 "Noto Sans Arabic",Tahoma,sans-serif;min-height:3.8em}
+#open{display:none;font:700 1.15rem Tajawal,Tahoma,sans-serif;background:var(--gold);color:#2b1650;border:0;border-radius:999px;padding:12px 30px;cursor:pointer}
+#letter{display:none;position:fixed;inset:0;overflow:hidden;background:var(--sky);font:600 1.55rem/2.1 "Noto Sans Arabic",Tahoma,sans-serif}
+#roll{position:absolute;top:100%;left:0;right:0;padding:0 18px;animation:roll 70s linear forwards}
+#letter:active #roll{animation-play-state:paused}
+@keyframes roll{to{transform:translateY(-100%)}}
+#roll h2{font-size:2.6rem}
+#roll p{margin-top:56px}
+#roll small{color:var(--gold);font-size:1.1rem}
+#fin{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+@media (prefers-reduced-motion:reduce){polygon{transition:none}#letter{overflow:auto}#roll{position:static;animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="game">
+    <h1>سما 2026</h1>
+    <p id="count" aria-live="polite">افتحي النجوم كلها</p>
+    <div id="sky">
+      <svg viewBox="0 0 100 95" aria-hidden="true"><polygon points="50,25 63,12 80,10 93,26 90,46 73,66 50,86 27,66 10,46 7,26 20,10 37,12"/></svg>
+    </div>
+    <p id="line" aria-live="polite"></p>
+    <button id="open">افتحي رسالتي</button>
+  </section>
+  <section id="letter">
+    <div id="roll">
+    <h2>تترات 2026</h2>
+    <p><small>البطله</small><br>فطومه</p>
+    <p><small>في دور اللي يحبها</small><br>انا</p>
+    <p><small>القصه</small><br>خلصت السنه وانتي احلى شي فيها<br>يمكن كلامك اكثر من كلامي<br>بس حبي لك ما ينقاس بعدد الكلام</p>
+    <p><small>شكر خاص لضحكتك</small><br>لانها تعدل مزاجي<br>حتى لو كان يومي كله ملخبط</p>
+    <p><small>شكر خاص لدلعك</small><br>اللي يتعبني واحبه<br>ولا ابي احد يتدلع علي غيرك</p>
+    <p><small>شكر لصوتك وسوالفك</small><br>وفويساتك اللي اسمعها وارجع اعيدها</p>
+    <p><small>الجزء الثاني 2027</small><br>نفس البطله ونفس الحب<br>وزعل اقل ان شا الله</p>
+    <div id="fin">ابيك اليوم وبكره<br>وكل سنه بعدها<br>احبك ♥</div>
+    </div>
+  </section>
+</main>
+<script>
+const L=["احب ضحكتك لانها تعدل مزاجي","احب صوتك حتى وانتي تسولفين عن ولا شي","احب دلعك ولو اتعبني","حتى وانتي زعلانه احبك","معك الوقت يطير وما احس","انتي اول من يجي على بالي","فويساتك اسمعها وارجع اعيدها","احبك لانك انتي مو احد ثاني","يومي ناقص لين اكلمك","قلبي مرتاح وهو عندك","ما ابي من 2027 الا انتي","احبك اكثر من اول يوم"];
+const $=id=>document.getElementById(id);
+const P=[[50,25],[63,12],[80,10],[93,26],[90,46],[73,66],[50,86],[27,66],[10,46],[7,26],[20,10],[37,12]];
+let n=0;
+P.forEach(([x,y],i)=>{
+  const b=document.createElement("button");
+  b.className="s";b.textContent="✦";
+  b.setAttribute("aria-label","نجمه "+(i+1));
+  b.style.left=x+"%";b.style.top=(y/95*100)+"%";
+  b.onclick=()=>{
+    if(!b.dataset.t){
+      b.dataset.t=L[n++];b.classList.add("on");b.textContent="★";
+      $("count").textContent=n+" من 12";
+      if(n===12){$("sky").classList.add("done");$("open").style.display="inline-block";}
+    }
+    $("line").textContent=b.dataset.t;
+  };
+  $("sky").appendChild(b);
+});
+$("open").onclick=()=>{$("game").style.display="none";$("letter").style.display="block";scrollTo(0,0);};
+</script>
+</body>
+</html>
